@@ -20,7 +20,9 @@ export const useISSData = (refreshInterval = 15000) => {
 
   const fetchData = async () => {
     try {
-      const response = await fetch("http://api.open-notify.org/iss-now.json")
+      const proxyUrl = "https://api.allorigins.win/raw?url="
+      const apiUrl = "http://api.open-notify.org/iss-now.json"
+      const response = await fetch(`${proxyUrl}${encodeURIComponent(apiUrl)}`)
       if (!response.ok) throw new Error("Failed to fetch ISS data from OpenNotify")
       const result = await response.json()
       
